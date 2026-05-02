@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Wedding Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FAFAFA;
+            --text-main: #2C2C2C;
+            --text-light: #7A7A7A;
+            --accent: #D4C3B3; /* Soft warm tone */
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 8rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Cover Section */
+        .cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: var(--spacing-md);
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cover h1 {
+            font-size: 4rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .cover p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Section Styling */
+        section {
+            padding: var(--spacing-xl) 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .section-header {
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Image Styling */
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.5s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .img-wrapper {
+            overflow: hidden;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .img-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Layout Types */
+
+        /* 1. Preparation Layout (1 Large, 3 Small) */
+        .layout-prep {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            height: 700px;
+        }
+        .layout-prep .large {
+            height: 100%;
+        }
+        .layout-prep .small-grid {
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            gap: 20px;
+            height: 100%;
+        }
+
+        /* 2. First Look Layout */
+        .layout-first-look {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .side-by-side {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 500px;
+        }
+        .hero-panorama {
+            height: 600px;
+            width: 100%;
+        }
+
+        /* 3. Ceremony Layout */
+        .layout-ceremony {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            grid-auto-rows: 350px;
+        }
+        .layout-ceremony .span-2 {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .layout-ceremony .span-3 {
+            grid-column: span 3;
+            height: 500px;
+        }
+
+        /* 4. Family & Friends Grid */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            grid-auto-rows: 400px;
+        }
+
+        /* 5. Reception Layout (Masonry-ish) */
+        .layout-reception {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            grid-auto-rows: 250px;
+        }
+        .layout-reception .tall {
+            grid-row: span 2;
+            grid-column: span 2;
+        }
+        .layout-reception .wide {
+            grid-column: span 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .layout-prep { grid-template-columns: 1fr; height: auto; }
+            .layout-prep .small-grid { grid-template-rows: auto; grid-template-columns: repeat(3, 1fr); }
+            .side-by-side { grid-template-columns: 1fr; height: auto; }
+            .hero-panorama { height: 300px; }
+            .layout-ceremony { grid-template-columns: 1fr; }
+            .layout-ceremony .span-2, .layout-ceremony .span-3 { grid-column: span 1; grid-row: span 1; }
+            .layout-grid { grid-template-columns: 1fr; }
+            .layout-reception { grid-template-columns: 1fr; }
+            .layout-reception .tall, .layout-reception .wide { grid-column: span 1; grid-row: span 1; }
+        }
+
+        /* Image Filename Tags (for context) */
+        .filename-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.8);
+            padding: 4px 8px;
+            font-size: 10px;
+            border-radius: 2px;
+            color: #333;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .img-wrapper:hover .filename-tag {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bìa Album -->
+    <header class="cover">
+        <h1>Câu Chuyện Ngày Cưới</h1>
+        <p>Khoảnh khắc lưu giữ mãi mãi</p>
+    </header>
+
+    <!-- Chương 1: Sự Chuẩn Bị -->
+    <section id="preparation">
+        <div class="container">
+            <div class="section-header">
+                <h2>Chương 1: Sự Chuẩn Bị</h2>
+                <p>Những nhịp đập hồi hộp đầu tiên, sự tinh tế trong từng chi tiết trước giờ G.</p>
+            </div>
+            <div class="layout-prep">
+                <div class="img-wrapper large">
+                    <img src="./7K4A7379.JPG" alt="Preparation 1" loading="lazy">
+                    <span class="filename-tag">7K4A7379.JPG</span>
+                </div>
+                <div class="small-grid">
+                    <div class="img-wrapper"><img src="./7K4A7419.JPG" alt="Prep 2" loading="lazy"><span class="filename-tag">7K4A7419.JPG</span></div>
+                    <div class="img-wrapper"><img src="./7K4A7446.JPG" alt="Prep 3" loading="lazy"><span class="filename-tag">7K4A7446.JPG</span></div>
+                    <div class="img-wrapper"><img src="./7K4A7510.JPG" alt="Prep 4" loading="lazy"><span class="filename-tag">7K4A7510.JPG</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chương 2: First Look -->
+    <section id="first-look" style="background-color: #Fdfcf9;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Chương 2: Khoảnh Khắc Chạm Mặt</h2>
+                <p>Giây phút lần đầu tiên nhìn thấy nhau trong trang phục cưới. Cảm xúc vỡ òa.</p>
+            </div>
+            <div class="layout-first-look">
+                <div class="side-by-side">
+                    <div class="img-wrapper"><img src="./7K4A7558.JPG" alt="First Look 1"><span class="filename-tag">7K4A7558.JPG</span></div>
+                    <div class="img-wrapper"><img src="./7K4A7602.JPG" alt="First Look 2"><span class="filename-tag">7K4A7602.JPG</span></div>
+                </div>
+                <div class="img-wrapper hero-panorama">
+                    <img src="./7K4A7655.JPG" alt="First Look Hero">
+                    <span class="filename-tag">7K4A7655.JPG (Hero Image)</span>
+                </div>
+                <div class="side-by-side">
+                    <div class="img-wrapper"><img src="./7K4A7697.JPG" alt="First Look 3"><span class="filename-tag">7K4A7697.JPG</span></div>
+                    <div class="img-wrapper"><img src="./7K4A7711.JPG" alt="First Look 4"><span class="filename-tag">7K4A7711.JPG</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chương 3: Lễ Cưới -->
+    <section id="ceremony">
+        <div class="container">
+            <div class="section-header">
+                <h2>Chương 3: Lời Thề Nguyện</h2>
+                <p>Nơi trao nhau chiếc nhẫn và nụ hôn minh chứng cho tình yêu.</p>
+            </div>
+            <div class="layout-ceremony">
+                <div class="img-wrapper span-2"><img src="./7K4A7883.JPG" alt="Ceremony"><span class="filename-tag">7K4A7883.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A7930.JPG" alt="Ceremony"><span class="filename-tag">7K4A7930.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A7962.JPG" alt="Ceremony"><span class="filename-tag">7K4A7962.JPG</span></div>
+                
+                <div class="img-wrapper span-3"><img src="./7K4A7989.JPG" alt="First Kiss Panorama"><span class="filename-tag">7K4A7989.JPG</span></div>
+                
+                <div class="img-wrapper"><img src="./7K4A8085.JPG" alt="Ceremony"><span class="filename-tag">7K4A8085.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8098.JPG" alt="Ceremony"><span class="filename-tag">7K4A8098.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8118.JPG" alt="Ceremony"><span class="filename-tag">7K4A8118.JPG</span></div>
+                <div class="img-wrapper span-3"><img src="./7K4A8125.JPG" alt="Ceremony Exit"><span class="filename-tag">7K4A8125.JPG</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chương 4: Gia Đình & Bạn Bè -->
+    <section id="family" style="background-color: #Fdfcf9;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Chương 4: Gia Đình & Bằng Hữu</h2>
+                <p>Sự chung vui và chúc phúc từ những người thân yêu nhất.</p>
+            </div>
+            <div class="layout-grid">
+                <div class="img-wrapper"><img src="./7K4A8164.JPG" alt="Family"><span class="filename-tag">7K4A8164.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8242.JPG" alt="Family"><span class="filename-tag">7K4A8242.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8250.JPG" alt="Family"><span class="filename-tag">7K4A8250.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8260.JPG" alt="Friends"><span class="filename-tag">7K4A8260.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8286.JPG" alt="Friends"><span class="filename-tag">7K4A8286.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8364.JPG" alt="Friends"><span class="filename-tag">7K4A8364.JPG</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chương 5: Tiệc Tối -->
+    <section id="reception">
+        <div class="container">
+            <div class="section-header">
+                <h2>Chương 5: Dạ Tiệc & Hạnh Phúc</h2>
+                <p>Bữa tiệc tối lung linh và những điệu nhảy bất tận để khép lại một ngày trọn vẹn.</p>
+            </div>
+            <div class="layout-reception">
+                <div class="img-wrapper tall"><img src="./7K4A8406.JPG" alt="Reception"><span class="filename-tag">7K4A8406.JPG</span></div>
+                <div class="img-wrapper wide"><img src="./7K4A8426.JPG" alt="Reception"><span class="filename-tag">7K4A8426.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8438.JPG" alt="Reception"><span class="filename-tag">7K4A8438.JPG</span></div>
+                <div class="img-wrapper"><img src="./7K4A8580.JPG" alt="Reception"><span class="filename-tag">7K4A8580.JPG</span></div>
+                
+                <div class="img-wrapper wide"><img src="./7K4A8642.JPG" alt="Reception"><span class="filename-tag">7K4A8642.JPG</span></div>
+                <div class="img-wrapper tall"><img src="./7K4A8733.JPG" alt="Reception"><span class="filename-tag">7K4A8733.JPG</span></div>
+                <div class="img-wrapper wide"><img src="./7K4A8742.JPG" alt="Reception"><span class="filename-tag">7K4A8742.JPG</span></div>
+                <div class="img-wrapper wide"><img src="./7K4A8845.JPG" alt="First Dance / Exit"><span class="filename-tag">7K4A8845.JPG</span></div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
